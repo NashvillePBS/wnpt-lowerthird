@@ -301,7 +301,7 @@ inter-line `gap:6px`.
 
 ### Slice event graphics (separate screen, not a lower third)
 Fixed sizes, all exported together as a zip (`<slug>-graphics.zip`, slug = `slice-<title>`):
-Eventbrite 2160×1080 · Events page 1920×1080 · Broadcast (title-safe) 1920×1080 ·
+Eventbrite 2160×1080 · Events page 1920×1080 · Web landscape 1400×1000 · Broadcast (title-safe) 1920×1080 ·
 Newsletter 1080×1080 (plus a 400×400 variant) · Instagram portrait 1080×1440 ·
 Instagram story 1080×1920. Each size has an independently draggable focal point for the
 background image.

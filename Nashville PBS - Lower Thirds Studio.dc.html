@@ -1774,6 +1774,7 @@ class Component extends DCLogic {
   SLICE_SIZES = [
     { key:"eventbrite", w:2160, h:1080, label:"Eventbrite", file:"eventbrite-2160x1080" },
     { key:"eventpage",  w:1920, h:1080, label:"Events page", file:"eventpage-1920x1080" },
+    { key:"web1400",    w:1400, h:1000, label:"Web landscape", file:"web-1400x1000" },
     { key:"broadcast",  w:1920, h:1080, label:"Broadcast (title-safe)", file:"broadcast-1920x1080" },
     { key:"newsletter", w:1080, h:1080, label:"Newsletter", file:"newsletter-1080x1080", also:400 },
     { key:"igportrait", w:1080, h:1440, label:"Instagram portrait", file:"instagram-1080x1440" },
@@ -1879,6 +1880,12 @@ class Component extends DCLogic {
       L.push(this._pbs(54, "top:64px;right:72px"));
       L.push(this._headshot(560, "bottom:80px;right:70px"));
       L.push(this._bottomStack({ bottom:90, leftPad:72, live:false, datePx:32, plain:true, titleColor:"#5afdff", titlePx:70, maxW:1000, guests:true, guestPhoto:140, guestNamePx:22, guestTitlePx:17, guestGap:16 }));
+    } else if (key === "web1400") {
+      L.push(this._sliceCorners(56, 40, 30, 24));
+      L.push(this._sliceLogo(420, "top:18px;left:10px"));
+      L.push(this._headshot(hasG?430:520, hasG?"top:110px;right:50px":"top:150px;right:50px"));
+      L.push(this._bottomStack({ bottom:80, leftPad:56, live:true, livePx:38, datePx:28, titlePx:54, slant:64, maxW:860, padL:56, guests:true, guestPhoto:120, guestNamePx:19, guestTitlePx:14, guestGap:14 }));
+      L.push(this._pbs(50, "right:56px;bottom:66px"));
     } else if (key === "broadcast") {
       L.push(this._sliceCorners(66, 52, 30, 24));
       L.push(this._sliceLogo(470, "top:92px;left:84px"));
