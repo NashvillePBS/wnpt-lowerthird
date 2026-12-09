@@ -4,6 +4,68 @@ The history of the studio's earlier sessions is in `SESSIONS.md` ("Completed"). 
 the End Cards build and carries forward from here. Human-only tasks are in `shane.md`; standing
 decisions in `docs/DECISIONS.md`; the spec for the November work in `BUILD-graphics.md`.
 
+## 2026-12-09: wnpt.app standard, phase 1 (tab title, lang, favicon, noindex)
+
+**Status:** committed locally, not pushed or deployed (deploy is `npm run deploy`; the main session
+reviews and ships). The head of every page now follows `../wnpt-app/STANDARD.md` (the wnpt.app
+standard, DECISIONS 19) as far as this pass went: tab title, `lang`, favicon and noindex. Nothing
+else changed: no header, chip, generator, font or proxy edits.
+- `assets/favicon.svg`, `assets/favicon-32.png` and `assets/apple-touch-icon.png` are byte-identical
+  copies from `../wnpt-app/kit/` (made with `cp`, never edited here). `.assetsignore` does not
+  exclude them, so they serve under `/assets/`.
+- End Cards and Event Signs: the three icon links and `<meta name="robots" content="noindex,nofollow">`.
+- Pledge Graphics and Business Essentials: `lang="en"`, a `<title>` (`Pledge Graphics · Nashville PBS
+  Lower Thirds Studio`, `Business Essentials · Nashville PBS Lower Thirds Studio`), the icon links
+  and noindex, in the static `<head>` above `support.js`. The dc runtime only appends helmet content
+  to `<head>` (`createHelmetManager` in `support.js`), so static head tags survive the boot.
+- The picker: `<title>Graphics · Nashville PBS Lower Thirds Studio</title>`, the icon links and
+  noindex, between the charset and viewport lines of the `.dc.html`, mirrored by
+  `scripts/patch-dist.py` (1 hunk, ctx=1) and copied to the root `index.html` (`cmp` identical). The
+  tab title was empty before.
+
+**Not done, and why:** the picker's `<html>` still has no `lang`. The bundle stores source lines 2
+and 3 as `<html><head>` on one line (the bundler's serializer dropped the newline), so a hunk that
+touches line 2 matches nowhere at any context width and the patcher would refuse it. The way through
+is one new template-only rule in `esc()` (drop the newline between the `<html ...>` tag and
+`<head>`; the old form matches exactly once in the bundle today), then `lang="en"` on line 2. That
+is a patcher change, so it was proposed and not made. Before editing the top of the source, know
+the neighbours as well: line 6 (`<script src="./support.js">`) is an asset id in the bundle, the
+Google Fonts stylesheet link in the helmet is inlined, and `crossorigin` is stored as
+`crossorigin=""`; keep a hunk's context off all three.
+The bundle's own wrapper head (`<title>Bundled Page</title>`, no lang, icons or robots) is what the
+server sends for `/` before the script swaps the document in. It is the bundler's output and the
+patcher cannot reach it, so a fetch of `/` that runs no scripts still sees it. `kit/favicon.ico` at
+the site root (STANDARD §1.3) would give that first paint and the self-test pages the icon:
+proposed, not done.
+
+**Still breaking STANDARD.md §2.2, left for a later phase:** the picker's two Google `preconnect`
+hints (the patcher context trap above is why); the Pledge page's `_ds` stylesheet `@import` of IBM
+Plex Mono from Google Fonts (`_ds/.../tokens/fonts.css`, the vendored design-system bundle, is
+why); Business Essentials' three jsDelivr scripts (pdf-lib, fontkit, jszip). Found on the way:
+`pledge/support.js` and `business-essentials/support.js` load React and ReactDOM from unpkg.com at
+boot. Also outside this pass: no `h1` and no skip link on any page, no `<main>` on the picker
+(§5.1, §5.2), and the printable Pledge checklist the page writes into a new window (its own title
+and head).
+
+**Evidence:** a local static server on the repo root, each page loaded in the built-in browser and
+read from the live DOM. All five carry the title, three icon links that resolve to `/assets/...`
+(200) and `noindex,nofollow`; End Cards, Event Signs, Pledge Graphics and Business Essentials have
+`lang="en"` (the picker has none, above). The picker renders its 12 cards and opens the Nashville PBS
+Brand generator; the four sibling pages render their controls and previews. Console: only 404s that
+exist at HEAD (template placeholders such as `{{ g.photo }}` requested as images before the runtime
+fills them, `pledge/data/gifts.json`, and `/api/shortlink/status`, which only the Worker answers).
+`npm run verify`: ALL OK (12 end-card exports, 31 sign cases).
+`node ../wnpt-app/scripts/sweep.mjs --kit --site graphics`: 3 passed. The sweep over live-DOM
+captures of the five pages (`--file`): 64 passed, 15 failed, 5 skipped (the waived footer). The
+failures are the picker's `lang`, §2.2 on the three dc pages, §5.1 and §5.2 everywhere, and two
+that come from how the sweep reads these pages: §3.1 on the picker (the bundle serves the lockup as
+a blob, so the file name is not in the DOM) and §1.2 on Pledge (the `h1` it finds belongs to the
+checklist document inside the page's script).
+After any change to the head, header, footer or page titles run
+`node ../wnpt-app/scripts/sweep.mjs --site graphics` and report the pass count. The sweep's test
+token is not admitted on this host: check live-DOM captures with `--file`. The raw `index.html` is
+the bundle wrapper and says nothing about the picker.
+
 ## 2026-11-23: Banner, Website, Phone and Location lower thirds (test on 3 shows)
 
 **Status:** deployed (site 5d80c9fa, proxy 8b0b6b23) and pushed; live check in Chrome shows the

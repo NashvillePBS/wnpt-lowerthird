@@ -78,6 +78,15 @@ the November 2026 work. A rename that breaks a contract below is a bug even if e
    included (it stays at the 40 px minimum). The verifier checks every end card and every option.
 17. **PBS Sans stays public with the repository** (Shane, 2026-11-07: he owns the license). Not raised again.
    Answered items in shane.md are not re-asked.
+19. **Chrome follows `../wnpt-app/STANDARD.md` (the wnpt.app standard)** (2026-12-09). The three icons
+   in `assets/` are copied from `../wnpt-app/kit/` and never edited here. Head tags (title, icons,
+   robots) live in each page's static `<head>`: on Pledge Graphics and Business Essentials the dc
+   runtime only appends helmet content, so they survive the boot; on the picker they ride in the
+   `.dc.html` and reach `dist/` through the patcher. Tab titles end with the product name already in
+   use, "Nashville PBS Lower Thirds Studio"; whether the tool is "Graphics" or "Lower Thirds Studio"
+   stays Shane's open call. The picker's `<html lang>` waits on a patcher rule and was not forced
+   (PROGRESS, 2026-12-09). After any change to the head, header, footer or page titles run
+   `node ../wnpt-app/scripts/sweep.mjs --site graphics` and report the pass count.
 
 ## External contracts
 
