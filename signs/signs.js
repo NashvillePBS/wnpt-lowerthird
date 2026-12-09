@@ -435,7 +435,7 @@
     obj(5, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
     const now = new Date(); const pad = (n) => String(n).padStart(2, '0');
     const date = 'D:' + now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + 'Z';
-    obj(6, '<< /Title ' + pdfString(title) + ' /Producer (Nashville PBS Lower Thirds Studio) /Creator (Event Signs) /CreationDate (' + date + ') >>');
+    obj(6, '<< /Title ' + pdfString(title) + ' /Producer (Nashville PBS Graphics) /Creator (Event Signs) /CreationDate (' + date + ') >>');
     const xref = offset;
     push('xref\n0 7\n0000000000 65535 f \n');
     for (let n = 1; n <= 6; n++) push(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');

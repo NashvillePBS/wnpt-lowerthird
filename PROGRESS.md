@@ -4,6 +4,14 @@ The history of the studio's earlier sessions is in `SESSIONS.md` ("Completed"). 
 the End Cards build and carries forward from here. Human-only tasks are in `shane.md`; standing
 decisions in `docs/DECISIONS.md`; the spec for the November work in `BUILD-graphics.md`.
 
+## 2026-12-09 (later): the name is Graphics
+
+Shane settled the name (DECISIONS 20). Tab titles now end `Nashville PBS Graphics` on all five
+pages; the picker's went through `scripts/patch-dist.py` (one hunk, ctx=1) and the root
+`index.html` is byte-identical to `dist/index.html`. Boot-tested from a local server: the picker
+renders its cards under the new title. `npm run verify`: ALL OK. The signs script's cache-buster
+moved to `20261209a` because its PDF producer string changed.
+
 ## 2026-12-09: wnpt.app standard, phase 1 (tab title, lang, favicon, noindex)
 
 **Status:** committed locally, not pushed or deployed (deploy is `npm run deploy`; the main session

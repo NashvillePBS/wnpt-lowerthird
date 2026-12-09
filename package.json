@@ -1,7 +1,7 @@
 {
   "name": "wnpt-lowerthird",
   "private": true,
-  "description": "Nashville PBS Lower Thirds Studio: the station's graphics studio. Static site deployed as a Cloudflare Worker at graphics.wnpt.app; the Airtable proxy Worker lives in worker/.",
+  "description": "Nashville PBS Graphics (formerly Lower Thirds Studio): the station's graphics studio. Static site deployed as a Cloudflare Worker at graphics.wnpt.app; the Airtable proxy Worker lives in worker/.",
   "scripts": {
     "deploy": "wrangler deploy",
     "deploy:proxy": "cd worker && wrangler deploy",

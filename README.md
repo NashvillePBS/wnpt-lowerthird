@@ -1,4 +1,6 @@
-# Nashville PBS Lower Thirds Studio
+# Nashville PBS Graphics
+
+The tool's name is **Graphics** (Shane, 2026-12-09). "Lower Thirds Studio" was its first name and survives only in the source file's name below.
 
 The station's graphics studio. It started as a lower-thirds generator for
 Nashville PBS producers and now makes lower thirds, station IDs, credit rolls,

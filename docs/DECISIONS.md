@@ -87,6 +87,12 @@ the November 2026 work. A rename that breaks a contract below is a bug even if e
    stays Shane's open call. The picker's `<html lang>` waits on a patcher rule and was not forced
    (PROGRESS, 2026-12-09). After any change to the head, header, footer or page titles run
    `node ../wnpt-app/scripts/sweep.mjs --site graphics` and report the pass count.
+20. **The tool's name is Graphics** (Shane, 2026-12-09). One name on every surface: the Hub tile, the
+    header breadcrumb, the tab titles (`Page · Nashville PBS Graphics`), the README and the PDF
+    producer string. "Lower Thirds Studio" survives only in the source file's name
+    (`Nashville PBS - Lower Thirds Studio.dc.html`), which the patcher and the README key on. The
+    Cloudflare Access application is still named "Nashville PBS Graphics Studio"; renaming it is a
+    change to Access and waits for Shane's word.
 
 ## External contracts
 
