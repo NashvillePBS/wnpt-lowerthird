@@ -1,6 +1,6 @@
 # Deploy config for the studio itself: a static-assets Worker that serves this
 # repository at graphics.wnpt.app, behind the Cloudflare Access application
-# "Nashville PBS Graphics Studio" (wnpt-events scripts/setup-access.mjs).
+# "Nashville PBS Graphics" (wnpt-events scripts/setup-access.mjs; renamed 2026-12-09).
 # Moved here from public GitHub Pages on 2026-11-07 (docs/DECISIONS.md 1).
 #
 # Deploy: `npm run deploy` (wrangler, logged in as wnpt.digital). The custom
