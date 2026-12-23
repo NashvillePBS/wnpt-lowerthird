@@ -23,7 +23,8 @@ and a Slice lower third (910×320). Each event graphic differs from `main` only 
 box; the lower third is pixel-identical. Console: the same two placeholder 404s as `main`
 (`{{ sliceBgThumb }}`, `{{ g.photo }}`), nothing new. `npm run verify`: ALL OK.
 
-**Found, not fixed (also on `main`):** the zip's `newsletter-400x400.png` is really 1080×1080.
+**Leave as is (Shane, 2026-12-22):** the zip's `newsletter-400x400.png` is really 1080×1080. Shane
+believes it was built that way so it looks sharper when imported. Not a bug to fix.
 
 ## 2026-12-09 (later): the name is Graphics
 
