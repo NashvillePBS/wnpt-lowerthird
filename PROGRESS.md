@@ -6,7 +6,8 @@ decisions in `docs/DECISIONS.md`; the spec for the November work in `BUILD-graph
 
 ## 2026-12-22: Vicki Yates replaces Jerome Moore as host on the Slice graphics
 
-**Status:** on branch `slice-host-vicki`, not merged and not deployed; both wait for Shane's go.
+**Status:** merged to `main`, pushed and deployed on Shane's go (site 49139d3a). Live check in signed-in
+Chrome: `/` and the headshot match the repo files by SHA-256, and the Slice preview shows Vicki Yates.
 Requested by Shawn Anfinson (2026-12-15). Host only: no branding, layout, color or font change.
 - `assets/jerome-headshot.png` is now Vicki Yates, same canvas, circle and ring. Shane chose to keep
   the name and host line in the picture, as in the old one: it is the only source of the host's name
