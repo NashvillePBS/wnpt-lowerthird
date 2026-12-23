@@ -4,6 +4,26 @@ The history of the studio's earlier sessions is in `SESSIONS.md` ("Completed"). 
 the End Cards build and carries forward from here. Human-only tasks are in `shane.md`; standing
 decisions in `docs/DECISIONS.md`; the spec for the November work in `BUILD-graphics.md`.
 
+## 2026-12-22: Vicki Yates replaces Jerome Moore as host on the Slice graphics
+
+**Status:** on branch `slice-host-vicki`, not merged and not deployed; both wait for Shane's go.
+Requested by Shawn Anfinson (2026-12-15). Host only: no branding, layout, color or font change.
+- `assets/jerome-headshot.png` is now Vicki Yates, same canvas, circle and ring. Shane chose to keep
+  the name and host line in the picture, as in the old one: it is the only source of the host's name
+  on the event graphics, because `_name()` is never called (build.md §13.1). File name, key and
+  element id are unchanged. Source photo: Dropbox, "Vicki Yates headshot.jpg" (Ketch Secor
+  Photoshoot, For Internal Use).
+- `_name()` says "Vicki Yates" too, through `scripts/patch-dist.py` (1 hunk, ctx=1), so the old name
+  is gone from the served files. The picture's base64 in `dist/index.html` was replaced by a script
+  asserting one match; root `index.html` is byte-identical.
+
+**Evidence:** headless Chrome against the branch and against `main`: the event graphics zip (8 files)
+and a Slice lower third (910×320). Each event graphic differs from `main` only inside the headshot
+box; the lower third is pixel-identical. Console: the same two placeholder 404s as `main`
+(`{{ sliceBgThumb }}`, `{{ g.photo }}`), nothing new. `npm run verify`: ALL OK.
+
+**Found, not fixed (also on `main`):** the zip's `newsletter-400x400.png` is really 1080×1080.
+
 ## 2026-12-09 (later): the name is Graphics
 
 Shane settled the name (DECISIONS 20). Tab titles now end `Nashville PBS Graphics` on all five

@@ -1233,7 +1233,8 @@ all — no title, no uploaded photo — so it was never about anyone's file.
 
 **Cause.** `renderSlicePng` was the only export path in the studio passing
 `{ cacheBust: true }` to html-to-image. In the **bundle** (not the source) the three slice
-assets — `slice-logo.png`, `jerome-headshot.png`, the PBS wordmark — are served as
+assets — `slice-logo.png`, `jerome-headshot.png` (the Slice host picture; Vicki Yates since
+2026-12-22, see §13.1), the PBS wordmark — are served as
 `blob:` URLs. html-to-image's cacheBust appends `?<timestamp>` to every non-data URL it
 embeds, and a blob URL with a query string does not resolve: `net::ERR_FILE_NOT_FOUND`.
 The embed then falls back to an empty `src`, the cloned `<img>` fires `onerror`, and
@@ -1287,6 +1288,17 @@ The workflow, in Code, every time:
 the root `index.html` except by copying the patched dist over it.
 
 `support.js` is also generated (`dc-runtime`) and carries its own do-not-edit banner.
+
+**The Slice host picture carries the host's name.** `assets/jerome-headshot.png` shows Vicki Yates;
+the file name, the `jerome` key and the `slice-asset-jerome` id are historical, kept because the
+patcher cannot touch an asset `<img>` line. The PNG is 942×942, transparent, with the circle photo,
+the ring, **and the name and host line drawn into the picture**: that text is the only place the
+event graphics get the host's name. `_name()` in the source is never called, so editing it changes
+nothing on screen. To change the host, draw a new PNG with the new name in it (Open Sans ExtraBold,
+about 70.5px, 3px letter spacing, baseline y=756, centred at x=473.5; circle centre 463.25, 438.9,
+ring radii 274.65 to 288.1 in `#11B0DD` at alpha 138), replace the file, and replace the base64 data
+of manifest id `9fb0cc0d-e911-412d-beb6-5712601554e5` in `dist/index.html` with a script that asserts
+exactly one match and that the old data equals the old file. Then copy dist to the root.
 
 ### 13.2 The extension pattern
 
